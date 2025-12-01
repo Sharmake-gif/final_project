@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="dashboard-root">
+    <header class="top-bar">
+      <h1>Fantasy Dashboard: <span id="selected-sport-label"></span></h1>
+
+      <div class="top-actions">
+        <span id="user-display" class="user-display"></span>
+        <button id="home-btn" class="secondary-btn">Home</button>
+        <button id="logout-btn" class="secondary-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="form-section">
+        <div class="card">
+          <h2 id="form-title">Add Player</h2>
+
+          <form id="add-player-form">
+            <input type="hidden" id="player-id" />
+
+            <div class="form-row">
+              <label for="player-name">Name</label>
+              <input type="text" id="player-name" required />
+            </div>
+
+            <div class="form-row">
+              <label for="player-team">Team</label>
+              <input type="text" id="player-team" required />
+            </div>
+
+            <div class="form-row">
+              <label id="stat1-label" for="stat1-input">Stat 1</label>
+              <input type="number" id="stat1-input" min="0" />
+            </div>
+
+            <div class="form-row">
+              <label id="stat2-label" for="stat2-input">Stat 2</label>
+              <input type="number" id="stat2-input" min="0" />
+            </div>
+
+            <div class="form-row">
+              <label id="stat3-label" for="stat3-input">Stat 3</label>
+              <input type="number" id="stat3-input" min="0" />
+            </div>
+
+            <button type="submit" id="submit-player-btn" class="btn-primary">
+              Save Player
+            </button>
+            <p id="add-player-message" class="error-message"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboard-summary" class="summary-section"></section>
+
+      <section class="table-section">
+        <h2>Top Players</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Team</th>
+              <th>Stat 1</th>
+              <th>Stat 2</th>
+              <th>Stat 3</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="players-table-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
